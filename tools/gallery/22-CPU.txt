@@ -1,0 +1,76 @@
+title 8-bit CPU
+note en Runs a program from PROGRAM: it adds 5+4+3+2+1 and shows each sum: 05 09 0C 0E 0F. High digit = operation: 0 ADDI 1 SUBI 2 LDI 3 LDA 4 STA 5 OUT 6 JMP 7 JNZ 8 ADD 9 SUB. Hold 1 to restart. Edit the ROM with E.
+note ja PROGRAM の命令を実行し、5+4+3+2+1 の途中経過 05 09 0C 0E 0F を表示します。上位桁が命令で 0 ADDI 1 SUBI 2 LDI 3 LDA 4 STA 5 OUT 6 JMP 7 JNZ 8 ADD 9 SUB。1 で再開。
+note vi Chạy chương trình trong PROGRAM: cộng 5+4+3+2+1, hiện 05 09 0C 0E 0F. Chữ số cao là lệnh: 0 ADDI 1 SUBI 2 LDI 3 LDA 4 STA 5 OUT 6 JMP 7 JNZ 8 ADD 9 SUB.
+speed 2
+clock ck 2 26 data=100 label=CLK
+button rs 2 31 label=RESET
+label kc 7 26 label=CLK
+label kr 7 31 label=RST
+pc pc 12 8 w=4 label=PC
+label c1 6 10 o=4 label=CLK
+label c2 6 12 o=4 label=RST
+rom pg 24 8 n=4 w=8 label=PROGRAM : 25 41 20 40 30 81 40 50 31 11 41 74 6C 00 00 00
+split sp 36 8 w=8 n=2
+rom ct 44 2 n=4 w=8 label=CONTROL : 01 01 05 07 10 08 20 40 03 03 03 03 03 03 03 03
+split cs 56 2 w=8 n=8
+const z4 38 17 w=4
+join im 46 15 w=8 n=2
+mux mb 64 16 w=8 n=1
+alu al 74 14 w=8
+mux ma 86 14 w=8 n=1
+reg ac 96 14 w=8 label=ACC
+ram me 46 30 w=8 n=4 label=DATA
+label c3 40 33 o=4 label=CLK
+label c4 90 20 o=4 label=CLK
+label c5 90 23 o=4 label=RST
+reg ou 74 34 w=8 label=OUTPUT
+label c6 66 36 o=4 label=CLK
+label c7 66 39 o=4 label=RST
+split so 86 34 w=8 n=2
+hex h1 94 32 label=HIGH
+hex h0 100 32 label=LOW
+const z8 62 26 w=8
+cmp nz 74 24 w=8
+and aj 84 5
+or oj 94 4
+net ck kc
+net rs kr
+net pc.CLK c1
+net pc.RST c2
+net pc.Q pg.A
+net pg.D sp.bus
+net sp.1 ct.A al.OP
+net sp.0 pc.D im.0 me.A
+net z4 im.1
+net ct.D cs.bus
+net cs.0 ac.EN
+net cs.1 mb.S
+net cs.2 ma.S
+net cs.3 ou.EN
+net cs.4 me.WE
+net cs.5 oj.0
+net cs.6 aj.0
+net im.bus mb.0
+net me.Q mb.1
+net mb.Y al.B ma.1
+net al.Y ma.0
+net ma.Y ac.D
+net ac.Q al.A me.D ou.D nz.A
+net z8 nz.B
+net nz.GT aj.1
+net aj.Y oj.1
+net oj.Y pc.LD
+net me.CLK c3
+net ac.CLK c4
+net ac.RST c5
+net ou.CLK c6
+net ou.RST c7
+net ou.Q so.bus
+net so.0 h0
+net so.1 h1
+probe ck pc.Q pg.D ac.Q ou.Q oj.Y
+run 1700
+expect HIGH=0 LOW=5
+run 8000
+expect HIGH=0 LOW=F

@@ -1,0 +1,64 @@
+title 4-bit ripple adder
+note en Four full adders, each a subcircuit. The carry ripples from digit to digit. Press I on a block to look inside, K to return. Space on A or B counts up.
+note ja 全加算器 (子回路) を 4 つつないだ加算器です。桁上げが順に伝わります。ブロックの上で I を押すと中が見え、K で戻ります。Space で A・B が増えます。
+note vi Bốn bộ cộng toàn phần, mỗi bộ là một mạch con; số nhớ lan truyền từng hàng. Nhấn I trên khối để xem bên trong, K để ra. Space tăng A hoặc B.
+switch a 2 6 w=4 label=A
+switch b 2 26 w=4 label=B
+split sa 8 6 w=4 n=4
+split sb 8 26 w=4 n=4
+ground g 14 2
+sub f0 22 4 n=1
+sub f1 32 11 n=1
+sub f2 42 18 n=1
+sub f3 52 25 n=1
+join j 64 10 w=4 n=4
+hex h 72 8 label=SUM
+led c 72 26 label=CARRY
+net a.Q sa.bus
+net b.Q sb.bus
+net sa.0 f0.A
+net sa.1 f1.A
+net sa.2 f2.A
+net sa.3 f3.A
+net sb.0 f0.B
+net sb.1 f1.B
+net sb.2 f2.B
+net sb.3 f3.B
+net g f0.CI
+net f0.CO f1.CI
+net f1.CO f2.CI
+net f2.CO f3.CI
+net f0.S j.0
+net f1.S j.1
+net f2.S j.2
+net f3.S j.3
+net j.bus h
+net f3.CO c
+sheet 1 FULLADD
+in a1 2 3 label=A
+in b1 2 8 label=B
+in c1 2 16 label=CI
+xor x1 14 3
+xor x2 26 4
+and n1 26 10
+and n2 14 15
+or o 36 12
+out s1 46 4 label=S
+out co1 46 12 label=CO
+net a1 x1.0 n2.0
+net b1 x1.1 n2.1
+net x1.Y x2.0 n1.0
+net c1 x2.1 n1.1
+net x2.Y s1
+net n1.Y o.0
+net n2.Y o.1
+net o.Y co1
+probe a.Q b.Q f0.CO f1.CO f2.CO f3.CO j.bus
+run 200
+expect SUM=0 CARRY=0
+set A=5 B=3
+run 200
+expect SUM=8 CARRY=0
+set A=F B=1
+run 200
+expect SUM=0 CARRY=1

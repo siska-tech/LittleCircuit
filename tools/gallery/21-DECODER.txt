@@ -1,0 +1,47 @@
+title Instruction decoder
+note en Turns the operation code of the sample CPU into control lines. 0 ADDI 1 SUBI 2 LDI 3 LDA 4 STA 5 OUT 6 JMP 7 JNZ; 8 and up: ALU with memory.
+note ja 見本 CPU の命令番号を制御信号に変えます。0 ADDI 1 SUBI 2 LDI 3 LDA 4 STA 5 OUT 6 JMP 7 JNZ、8 以上はメモリーとの ALU 演算です。
+note vi Đổi mã lệnh của CPU mẫu thành tín hiệu điều khiển. 0 ADDI 1 SUBI 2 LDI 3 LDA 4 STA 5 OUT 6 JMP 7 JNZ; từ 8: ALU với bộ nhớ.
+switch op 2 4 w=4 label=OPCODE
+split s 12 12 w=4 n=4
+not n 22 16
+dec d 32 4 n=3
+or o1 50 2 n=5
+or o2 50 9
+or o3 50 14
+led l1 64 2 label=ACC_EN
+led l2 64 9 label=B_MEM
+led l3 64 14 label=PASS_B
+led l4 64 18 label=MEM_WR
+led l5 64 22 label=OUT_EN
+led l6 64 26 label=JUMP
+led l7 64 30 label=JNZ
+net op.Q s.bus d.A
+net s.3 n.A o1.4 o2.1
+net n.Y d.EN
+net d.0 o1.0
+net d.1 o1.1
+net d.2 o1.2 o3.0
+net d.3 o1.3 o2.0 o3.1
+net d.4 l4
+net d.5 l5
+net d.6 l6
+net d.7 l7
+net o1.Y l1
+net o2.Y l2
+net o3.Y l3
+probe op.Q o1.Y o2.Y o3.Y d.4 d.5 d.6 d.7
+run 100
+expect ACC_EN=1 B_MEM=0 PASS_B=0 MEM_WR=0 OUT_EN=0 JUMP=0 JNZ=0
+set OPCODE=3
+run 100
+expect ACC_EN=1 B_MEM=1 PASS_B=1 MEM_WR=0
+set OPCODE=4
+run 100
+expect ACC_EN=0 MEM_WR=1
+set OPCODE=7
+run 100
+expect ACC_EN=0 JNZ=1
+set OPCODE=8
+run 100
+expect ACC_EN=1 B_MEM=1 PASS_B=0

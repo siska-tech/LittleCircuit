@@ -1,0 +1,28 @@
+title Seven segment decoder
+note en A counter drives a ROM that stores which segments a digit needs (bit 0 = a). Press E on the ROM and choose the words to design your own digits.
+note ja カウンターの値を、点灯する区画を記録した ROM (bit 0 = a) で変換します。ROM の上で E を押して内容を編集すると、自分の字形を作れます。
+note vi Bộ đếm đọc một ROM chứa các đoạn cần sáng của chữ số (bit 0 = a). Nhấn E trên ROM và sửa nội dung để tự vẽ chữ số.
+clock ck 2 6 data=500 label=CLK
+count c 10 6
+rom r 22 6 n=4 w=8 label=FONT : 3F 06 5B 4F 66 6D 7D 07 7F 6F 77 7C 39 5E 79 71
+split s 34 6 w=8 n=8
+seg7 d 44 6 label=DIGIT
+bin b 22 14 label=VALUE
+bin f 34 18 w=8 flags= label=SEGMENTS
+net ck c.CLK
+net c.Q r.A b
+net r.D s.bus f
+net s.0 d.a
+net s.1 d.b
+net s.2 d.c
+net s.3 d.d
+net s.4 d.e
+net s.5 d.f
+net s.6 d.g
+probe ck c.Q r.D s.0 s.6
+run 100
+expect VALUE=0 SEGMENTS=3F
+run 1000
+expect VALUE=1 SEGMENTS=06
+run 7000
+expect VALUE=8 SEGMENTS=7F

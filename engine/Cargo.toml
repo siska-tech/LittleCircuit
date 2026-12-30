@@ -1,0 +1,9 @@
+[package]
+name = "littlecircuit-engine"
+description = "LittleCircuit digital circuit model, 4-value event-driven simulator, analyzer and project format (no_std, no dependencies)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]

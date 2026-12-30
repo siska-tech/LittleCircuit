@@ -1,0 +1,27 @@
+title SR latch
+note en Two NOR gates hold one bit. It starts unknown (X) because nothing has set it yet. Hold 1 to set, 2 to reset. After release the value stays.
+note ja NOR 2 つで 1 bit を記憶します。最初は何も入れていないので不定 (X) です。1 を押すとセット、2 を押すとリセット。離しても値が残ります。
+note vi Hai cổng NOR giữ một bit. Ban đầu là X vì chưa ai đặt. Nhấn giữ 1 để đặt, 2 để xóa. Thả ra giá trị vẫn còn.
+button s 2 3 label=SET
+button r 2 13 label=RESET
+nor g1 16 11
+nor g2 16 4
+led q 28 11 label=Q
+led p 28 4 label=NOT_Q
+net r g1.1
+net s g2.0
+net g2.Y g1.0 p
+net g1.Y g2.1 q
+probe s r g1.Y g2.Y
+run 100
+expect Q=X NOT_Q=X
+set RESET=1
+run 100
+set RESET=0
+run 100
+expect Q=0 NOT_Q=1
+set SET=1
+run 100
+set SET=0
+run 100
+expect Q=1 NOT_Q=0

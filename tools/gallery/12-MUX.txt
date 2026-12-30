@@ -1,0 +1,30 @@
+title Multiplexer
+note en S chooses which input reaches the output: A when S is 0, B when S is 1. Built from gates and, below, as one component. A and B have clocks of different speed.
+note ja S で出力へ通す入力を選びます。0 なら A、1 なら B です。ゲートで作ったものと、下は 1 つの部品です。A と B は速さの違うクロックです。
+note vi S chọn ngõ vào nào ra ngoài: 0 là A, 1 là B. Ghép từ cổng và, bên dưới, một linh kiện. A và B là hai xung khác tốc độ.
+clock a 2 3 data=400 label=A
+clock b 2 9 data=100 label=B
+switch s 2 17 label=S
+not n 12 17
+and g1 22 3
+and g2 22 9
+or o 32 6
+mux m 32 16 n=1
+led l1 44 6 label=GATES
+led l2 44 16 label=PART
+net a g1.0 m.0
+net b g2.1 m.1
+net s.Q n.A g2.0 m.S
+net n.Y g1.1
+net g1.Y o.0
+net g2.Y o.1
+net o.Y l1
+net m.Y l2
+probe a b s.Q o.Y m.Y
+run 550
+expect GATES=1 PART=1
+run 300
+expect GATES=0 PART=0
+set S=1
+run 100
+expect GATES=1 PART=1

@@ -1,0 +1,30 @@
+title De Morgan
+note en not (A and B) equals (not A) or (not B). SAME compares both sides: apart from short glitches while signals travel, it stays 1. Watch the glitch in the analyzer.
+note ja 「A かつ B」の否定は「A の否定 または B の否定」です。SAME は両辺の比較で、伝わる途中の短い乱れを除き常に 1 です。乱れは波形で見えます。
+note vi not (A and B) bằng (not A) or (not B). SAME so sánh hai vế: luôn là 1, trừ xung nhiễu ngắn khi tín hiệu đang truyền. Xem xung nhiễu ở phần sóng.
+switch a 2 3 label=A
+switch b 2 9 label=B
+nand g1 20 4
+not na 12 10
+not nb 12 14
+or g2 20 11
+xnor same 32 7
+led l1 42 2 label=LEFT
+led l2 42 12 label=RIGHT
+led l3 42 7 label=SAME
+net a.Q g1.0 na.A
+net b.Q g1.1 nb.A
+net na.Y g2.0
+net nb.Y g2.1
+net g1.Y same.0 l1
+net g2.Y same.1 l2
+net same.Y l3
+probe a.Q b.Q g1.Y g2.Y same.Y
+run 100
+expect LEFT=1 RIGHT=1 SAME=1
+set A=1 B=1
+run 100
+expect LEFT=0 RIGHT=0 SAME=1
+set A=0
+run 100
+expect LEFT=1 RIGHT=1 SAME=1

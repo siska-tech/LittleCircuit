@@ -1,0 +1,32 @@
+# Separate workspace: built only for thumbv6m-none-eabi with the module
+# linker script (see build.sh).
+[workspace]
+
+[package]
+name = "littlecircuit-xap"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+littledors-sdk = { git = "https://github.com/siska-tech/LittleDOrS.git", tag = "v0.1.0" }
+littledors-gui = { git = "https://github.com/siska-tech/LittleDOrS.git", tag = "v0.1.0", features = ["ldf1", "sdk-display"] }
+littlecircuit-engine = { path = "../engine" }
+littlecircuit-studio = { path = "../studio" }
+
+[[bin]]
+name = "lcircuit"
+path = "main.rs"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = "z"
+panic = "abort"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release.package.littlecircuit-engine]
+opt-level = "s"

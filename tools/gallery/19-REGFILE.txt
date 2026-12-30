@@ -1,0 +1,43 @@
+title Register file
+note en Four 4-bit registers. With WRITE on, each clock stores DATA in the register chosen by WADDR. RADDR chooses, at any time, which one is shown.
+note ja 4 bit レジスター 4 本です。WRITE が 1 のとき、クロックごとに DATA を WADDR のレジスターへ書きます。RADDR でいつでも読み出す番号を選べます。
+note vi Bốn thanh ghi 4 bit. Khi WRITE là 1, mỗi xung ghi DATA vào thanh ghi do WADDR chọn. RADDR chọn thanh ghi được hiển thị bất cứ lúc nào.
+switch d 2 4 w=4 data=9 label=DATA
+switch wa 2 16 w=4 label=WADDR
+switch we 2 22 label=WRITE
+clock ck 2 40 data=500 label=CLK
+switch ra 2 46 w=4 label=RADDR
+dec dc 14 16 n=2
+reg r0 34 4
+reg r1 34 13
+reg r2 34 22
+reg r3 34 31
+mux m 52 14 n=2 w=4
+hex h 66 12 label=READ
+net d.Q r0.D r1.D r2.D r3.D
+net wa.Q dc.A
+net we.Q dc.EN
+net dc.0 r0.EN
+net dc.1 r1.EN
+net dc.2 r2.EN
+net dc.3 r3.EN
+net ck r0.CLK r1.CLK r2.CLK r3.CLK
+net r0.Q m.0
+net r1.Q m.1
+net r2.Q m.2
+net r3.Q m.3
+net ra.Q m.S
+net m.Y h
+probe ck we.Q wa.Q d.Q r0.Q r1.Q r2.Q r3.Q
+set WADDR=2 WRITE=1
+run 1000
+set WADDR=1 DATA=6
+run 1000
+set WRITE=0
+expect READ=0
+set RADDR=2
+run 100
+expect READ=9
+set RADDR=1
+run 100
+expect READ=6

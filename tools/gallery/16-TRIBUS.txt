@@ -1,0 +1,29 @@
+title Shared bus
+note en Two senders share one bus through tri-state buffers. With both off the bus floats (Z). With both on and different values it is a conflict: marked with an exclamation mark.
+note ja 2 つの送り手が 3 ステートバッファで 1 本のバスを共用します。両方切ると浮いて Z、両方入れて値が違うと衝突し、感嘆符が付きます。
+note vi Hai nguồn dùng chung một bus qua đệm ba trạng thái. Cả hai tắt thì bus thả nổi (Z). Cả hai bật với giá trị khác nhau là xung đột, có dấu chấm than.
+switch a 2 3 w=4 data=5 label=A
+switch ea 2 8 label=SEND_A
+switch b 2 14 w=4 data=10 label=B
+switch eb 2 19 label=SEND_B
+tri t1 16 3 w=4
+tri t2 16 14 w=4
+bin m 32 3 label=BUS
+hex h 32 9 label=DIGIT
+net a.Q t1.A
+net ea.Q t1.EN
+net b.Q t2.A
+net eb.Q t2.EN
+net t1.Y t2.Y m h
+probe a.Q ea.Q b.Q eb.Q t1.Y
+run 100
+expect BUS=Z
+set SEND_A=1
+run 100
+expect BUS=5
+set SEND_A=0 SEND_B=1
+run 100
+expect BUS=A
+set SEND_A=1
+run 100
+expect BUS=X

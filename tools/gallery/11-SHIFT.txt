@@ -1,0 +1,28 @@
+title Shift register
+note en Every clock moves the bits up by one and takes in IN. Switch IN on for one clock and watch the 1 travel through the lamps.
+note ja クロックごとに bit が 1 つずつ上へ移り、IN が最下位に入ります。IN を 1 クロックだけ 1 にすると、1 がランプを順に進みます。
+note vi Mỗi xung dịch các bit lên một vị trí và nhận IN. Bật IN trong một xung rồi xem số 1 chạy qua các đèn.
+switch i 2 3 label=IN
+clock ck 2 8 data=500 label=CLK
+shift s 12 3
+split sp 24 3 w=4 n=4
+led l0 34 3 label=Q0
+led l1 34 7 label=Q1
+led l2 34 11 label=Q2
+led l3 34 15 label=Q3
+net i.Q s.SI
+net ck s.CLK
+net s.Q sp.bus
+net sp.0 l0
+net sp.1 l1
+net sp.2 l2
+net sp.3 l3
+probe ck i.Q s.Q sp.0 sp.1 sp.2 sp.3
+set IN=1
+run 1000
+set IN=0
+expect Q0=1 Q1=0 Q2=0 Q3=0
+run 1000
+expect Q0=0 Q1=1 Q2=0 Q3=0
+run 2000
+expect Q0=0 Q1=0 Q2=0 Q3=1

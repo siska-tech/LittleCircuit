@@ -1,0 +1,7 @@
+/target
+/xap/target
+/dist
+*.mp4
+*.raw
+.DS_Store
+Thumbs.db

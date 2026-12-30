@@ -1,0 +1,18 @@
+# LittleCircuit. An independent workspace, like apps/ and littletracker/:
+# building it never touches the Core workspace or its lockfile.
+[workspace]
+members = ["engine", "studio", "tools"]
+exclude = ["xap"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+publish = false
+version = "0.1.0"
+license = "Apache-2.0"
+
+# Host builds keep the checks: the fuzz and differential runs look for them.
+[profile.release]
+opt-level = 3
+overflow-checks = true
+debug-assertions = true

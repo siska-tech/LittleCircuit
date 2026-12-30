@@ -1,0 +1,12 @@
+[package]
+name = "littlecircuit-studio"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+littlecircuit-engine = { path = "../engine" }
+# The LittleDOrS GUI kit: pixel buffers, dirty lists, band presenter, LDF1 font.
+littledors-gui = { git = "https://github.com/siska-tech/LittleDOrS.git", tag = "v0.1.0", features = ["ldf1"] }
+littledors-sdk = { git = "https://github.com/siska-tech/LittleDOrS.git", tag = "v0.1.0", features = ["font"] }

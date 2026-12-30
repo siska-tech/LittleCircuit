@@ -1,0 +1,135 @@
+# One session for the host application and the ARM model (xap/model.cjs).
+# Every "frame" is compared pixel by pixel; the simulation is paused there.
+frame title
+type n
+key f5
+type \
+wait 2500
+frame empty
+# Two switches, an AND, an XOR and two LEDs: a half adder, from the keyboard.
+key left 12
+key up 8
+type p
+frame palette
+key enter
+key enter
+key down 6
+key enter
+key esc
+key right 12
+key up 6
+type pX
+key enter
+key enter
+key esc
+key down 6
+type pA
+key enter
+key enter
+key esc
+key right 12
+type pL
+key enter
+key enter
+key up 6
+key enter
+key esc
+wait 2500
+frame placed
+# Wires from pin to pin.
+key left 22
+key down 1
+type w
+key right 10
+key up 1
+key enter
+key left 10
+key down 7
+type w
+key right 10
+key down 1
+key enter
+key left 8
+key up 7
+type w/
+key right 8
+key down 5
+key enter
+key left 6
+key down 1
+type w/
+key right 6
+key up 5
+key enter
+key right 4
+key up 1
+type w
+key right 8
+key enter
+key left 8
+key down 6
+type w
+key right 8
+key enter
+wait 2500
+frame wired
+key f5
+type 1
+wait 300
+key f5
+type \
+type 1
+wait 2500
+frame one
+type t
+wait 1500
+frame truth
+type k
+wait 200
+frame karnaugh
+key esc
+# Save under a name.
+ctrl s
+type half
+frame name
+key enter
+wait 3000
+frame saved
+# Languages and themes.
+ctrl l
+wait 2500
+frame japanese
+ctrl l
+wait 2500
+frame vietnamese
+ctrl l
+ctrl t
+wait 2500
+frame theme
+ctrl t
+ctrl t
+ctrl t
+ctrl t
+wait 2500
+# The CPU sample.
+ctrl o
+wait 1500
+key end
+wait 200
+frame files
+key enter
+wait 1500
+look note
+key esc
+key f5
+type \
+type a
+wait 1500
+frame cpu
+type a
+wait 1500
+frame waves
+type a
+type !
+wait 300
+frame diagnostics

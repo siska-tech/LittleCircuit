@@ -1,0 +1,31 @@
+title Full adder
+note en Adds A, B and the carry from the digit below. Two half adders and an OR. Try all eight cases with 1, 2 and 3.
+note ja A と B と下の桁からの桁上げを足します。半加算器 2 つと OR でできています。1・2・3 のキーで 8 通りを試してください。
+note vi Cộng A, B và số nhớ từ hàng dưới, gồm hai bộ cộng bán phần và một OR. Thử cả tám trường hợp bằng phím 1, 2, 3.
+switch a 2 3 label=A
+switch b 2 8 label=B
+switch ci 2 16 label=CI
+xor x1 14 3
+xor x2 26 4
+and n1 26 10
+and n2 14 15
+or o 36 12
+led s 46 4 label=S
+led co 46 12 label=CO
+net a.Q x1.0 n2.0
+net b.Q x1.1 n2.1
+net x1.Y x2.0 n1.0
+net ci.Q x2.1 n1.1
+net x2.Y s
+net n1.Y o.0
+net n2.Y o.1
+net o.Y co
+probe a.Q b.Q ci.Q x2.Y o.Y
+run 100
+expect S=0 CO=0
+set A=1 B=1
+run 100
+expect S=0 CO=1
+set CI=1
+run 100
+expect S=1 CO=1

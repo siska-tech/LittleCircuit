@@ -1,0 +1,148 @@
+# The demonstration video: played by the application on the host, not edited.
+# lctool film showcase/demo.txt | ffmpeg ... (showcase/build.sh)
+wait 2000
+type n
+pace 60
+key f5
+type \
+# Two switches, an AND, an XOR and two LEDs: a half adder, from the keyboard.
+key left 12
+key up 8
+type p
+key enter
+key enter
+key down 6
+key enter
+key esc
+key right 12
+key up 6
+type pX
+key enter
+key enter
+key esc
+key down 6
+type pA
+key enter
+key enter
+key esc
+key right 12
+type pL
+key enter
+key enter
+key up 6
+key enter
+key esc
+# Wires from pin to pin.
+key left 22
+key down 1
+type w
+key right 10
+key up 1
+key enter
+key left 10
+key down 7
+type w
+key right 10
+key down 1
+key enter
+key left 8
+key up 7
+type w/
+key right 8
+key down 5
+key enter
+key left 6
+key down 1
+type w/
+key right 6
+key up 5
+key enter
+key right 4
+key up 1
+type w
+key right 8
+key enter
+key left 8
+key down 6
+type w
+key right 8
+key enter
+# Run it; then watch one change travel, instant by instant.
+key f5
+wait 800
+type 1
+wait 1000
+type 2
+wait 1000
+type 1
+wait 800
+key f5
+type 1
+wait 600
+type .
+wait 700
+type .
+wait 700
+key f5
+type t
+wait 1800
+key esc
+ctrl s
+type half
+wait 400
+key enter
+wait 1200
+# Counter and logic analyzer.
+ctrl o
+wait 500
+key down 11
+wait 500
+key enter
+wait 1500
+key esc
+wait 2500
+type a
+wait 3000
+type a
+wait 2500
+type a
+# 4-bit ALU.
+ctrl o
+wait 500
+key down 19
+wait 400
+key enter
+wait 1500
+key esc
+wait 800
+type 1
+wait 700
+type 2
+wait 700
+type 3
+wait 700
+type 3
+wait 700
+type 3
+wait 900
+# The CPU.
+ctrl o
+wait 500
+key end
+wait 500
+key enter
+wait 2500
+key esc
+wait 6000
+type a
+wait 6000
+type a
+wait 2500
+type a
+ctrl s
+wait 600
+type cpu
+wait 400
+key enter
+wait 1500
+ctrl q

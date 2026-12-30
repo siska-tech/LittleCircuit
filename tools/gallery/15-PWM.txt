@@ -1,0 +1,23 @@
+title Pulse width modulation
+note en The output is 1 while DUTY is greater than the counter, so DUTY sets the share of time at 1. Open the analyzer with A twice and read the duty in per cent.
+note ja カウンターより DUTY が大きい間だけ出力が 1 になり、1 の時間の割合が決まります。A を 2 回押して波形を開くと、duty が % で読めます。
+note vi Ngõ ra là 1 khi DUTY lớn hơn bộ đếm, nên DUTY quyết định phần thời gian ở mức 1. Nhấn A hai lần để mở sóng và đọc duty theo phần trăm.
+switch d 2 3 w=4 data=4 label=DUTY
+clock ck 2 10 data=50 label=CLK
+count c 10 10
+cmp k 24 3 w=4
+led l 36 3 label=PWM
+bin b 24 12 label=COUNT
+net d.Q k.A
+net ck c.CLK
+net c.Q k.B b
+net k.GT l
+probe ck c.Q k.GT
+speed 2
+run 40
+expect PWM=1 COUNT=0
+run 500
+expect PWM=0 COUNT=5
+set DUTY=8
+run 100
+expect PWM=1 COUNT=6

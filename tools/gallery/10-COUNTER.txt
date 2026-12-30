@@ -1,0 +1,34 @@
+title Synchronous counter
+note en Four T flip-flops share one clock. Each toggles when all lower bits are 1. In the analyzer every row has half the frequency of the row above. Hold 1 to reset.
+note ja T フリップフロップ 4 個が同じクロックで動き、下位がすべて 1 のとき反転します。波形では 1 段ごとに周波数が半分になります。1 を押すとリセットします。
+note vi Bốn T flip-flop chung một xung; mỗi tầng đảo khi mọi bit dưới là 1. Ở phần sóng, mỗi hàng có tần số bằng nửa hàng trên. Nhấn giữ 1 để xóa.
+clock ck 2 20 data=100 label=CLK
+button r 2 26 label=RESET
+power p 7 5
+tff t0 12 9
+tff t1 26 9
+and g2 36 4
+tff t2 44 9
+and g3 54 3 n=3
+tff t3 62 9
+join j 74 6 w=4 n=4
+hex h 80 4 label=COUNT
+net p t0.T
+net ck t0.CLK t1.CLK t2.CLK t3.CLK
+net r t0.RST t1.RST t2.RST t3.RST
+net t0.Q t1.T g2.0 g3.0 j.0
+net t1.Q g2.1 g3.1 j.1
+net g2.Y t2.T
+net t2.Q g3.2 j.2
+net g3.Y t3.T
+net t3.Q j.3
+net j.bus h
+probe ck t0.Q t1.Q t2.Q t3.Q j.bus
+run 50
+expect COUNT=0
+run 200
+expect COUNT=1
+run 1800
+expect COUNT=A
+run 1200
+expect COUNT=0

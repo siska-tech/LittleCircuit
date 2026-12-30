@@ -1,0 +1,31 @@
+title XOR from AND OR NOT
+note en XOR is 1 when the inputs differ: A and not B, or not A and B. The XOR gate below gives the same answer. Press T for the truth table, then K for the map.
+note ja 入力が異なるとき 1 になる XOR を AND・OR・NOT で作ります。下の XOR ゲートと同じ結果です。T で真理値表、K でカルノー図を表示します。
+note vi XOR bằng 1 khi hai ngõ vào khác nhau, ghép từ AND, OR, NOT. Cổng XOR bên dưới cho cùng kết quả. Nhấn T xem bảng chân trị, K xem bìa Karnaugh.
+switch a 2 3 label=A
+switch b 2 13 label=B
+not na 10 8
+not nb 10 12
+and g1 20 3
+and g2 20 9
+or g3 30 6
+xor x 20 16
+led l1 40 6 label=GATES
+led l2 40 16 label=XOR
+net a.Q g1.0 na.A x.0
+net b.Q g2.1 nb.A x.1
+net nb.Y g1.1
+net na.Y g2.0
+net g1.Y g3.0
+net g2.Y g3.1
+net g3.Y l1
+net x.Y l2
+probe a.Q b.Q g3.Y x.Y
+run 100
+expect GATES=0 XOR=0
+set A=1
+run 100
+expect GATES=1 XOR=1
+set B=1
+run 100
+expect GATES=0 XOR=0

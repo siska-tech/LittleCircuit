@@ -1,0 +1,79 @@
+title 4-bit ALU from gates
+note en Four one-bit slices (press I to look inside). OP: 0 add, 1 AND, 2 OR, 3 XOR. For A - B set OP 0 and SUB 1: B is inverted and 1 is carried in. Z lights for zero.
+note ja 1 bit 分の子回路を 4 つ並べた ALU です (I で中を表示)。OP は 0 加算、1 AND、2 OR、3 XOR。SUB を 1 にすると B を反転して 1 を足し A - B になります。Z は結果 0。
+note vi Bốn lát một bit (nhấn I để xem). OP: 0 cộng, 1 AND, 2 OR, 3 XOR. Để tính A - B, đặt OP 0 và SUB 1: B bị đảo và cộng thêm 1. Z sáng khi kết quả là 0.
+switch a 2 6 w=4 data=6 label=A
+switch b 2 22 w=4 data=3 label=B
+switch op 2 36 w=4 label=OP
+switch su 2 41 label=SUB
+split sa 10 6 w=4 n=4
+split sb 10 22 w=4 n=4
+sub s0 26 4 n=1
+sub s1 38 13 n=1
+sub s2 50 22 n=1
+sub s3 62 31 n=1
+join j 76 6 w=4 n=4
+hex h 86 4 label=Y
+nor z 78 16 n=4
+led lz 88 16 label=Z
+led lc 88 32 label=C
+net a.Q sa.bus
+net b.Q sb.bus
+net sa.0 s0.A
+net sa.1 s1.A
+net sa.2 s2.A
+net sa.3 s3.A
+net sb.0 s0.B
+net sb.1 s1.B
+net sb.2 s2.B
+net sb.3 s3.B
+net op.Q s0.OP s1.OP s2.OP s3.OP
+net su.Q s0.CI s0.SUB s1.SUB s2.SUB s3.SUB
+net s0.CO s1.CI
+net s1.CO s2.CI
+net s2.CO s3.CI
+net s0.Y j.0 z.0
+net s1.Y j.1 z.1
+net s2.Y j.2 z.2
+net s3.Y j.3 z.3
+net j.bus h
+net z.Y lz
+net s3.CO lc
+sheet 1 SLICE
+in ia 2 4 label=A
+in ib 2 9 label=B
+in ic 2 14 label=CI
+in is 2 19 label=SUB
+in ip 2 32 w=4 label=OP
+xor xb 14 14
+fa f 26 6
+and n1 26 14
+or o1 26 19
+xor x1 26 24
+mux m 40 12 n=2
+out oc 52 6 label=CO
+out oy 52 12 label=Y
+net ia f.A n1.0 o1.0 x1.0
+net ib xb.0 n1.1 o1.1 x1.1
+net is xb.1
+net xb.Y f.B
+net ic f.CI
+net f.S m.0
+net f.CO oc
+net n1.Y m.1
+net o1.Y m.2
+net x1.Y m.3
+net ip m.S
+net m.Y oy
+probe a.Q b.Q op.Q su.Q j.bus z.Y s3.CO
+run 300
+expect Y=9 Z=0 C=0
+set SUB=1
+run 300
+expect Y=3 Z=0 C=1
+set SUB=0 OP=1
+run 300
+expect Y=2
+set OP=3
+run 300
+expect Y=5

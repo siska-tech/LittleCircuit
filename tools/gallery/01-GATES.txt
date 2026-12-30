@@ -1,0 +1,26 @@
+title Basic gates
+note en AND, OR and NOT. Move to a switch with Tab and press Space, or press 1 and 2. Watch: AND lights only for two ones, OR for at least one, NOT for zero.
+note ja AND・OR・NOT の基本ゲート。1 と 2 のキーでスイッチを切り替えます。AND は両方 1、OR はどちらか 1、NOT は 0 のとき点灯します。
+note vi Cổng AND, OR và NOT. Nhấn 1 và 2 để đổi công tắc. AND sáng khi cả hai là 1, OR khi có ít nhất một, NOT khi ngõ vào là 0.
+switch a 2 3 label=A
+switch b 2 9 label=B
+and g1 14 3
+or g2 14 9
+not g3 14 15
+led l1 26 3 label=AND
+led l2 26 9 label=OR
+led l3 26 15 label=NOT_A
+net a.Q g1.0 g2.0 g3.A
+net b.Q g1.1 g2.1
+net g1.Y l1
+net g2.Y l2
+net g3.Y l3
+probe a.Q b.Q g1.Y g2.Y g3.Y
+run 100
+expect AND=0 OR=0 NOT_A=1
+set A=1
+run 100
+expect AND=0 OR=1 NOT_A=0
+set B=1
+run 100
+expect AND=1 OR=1 NOT_A=0

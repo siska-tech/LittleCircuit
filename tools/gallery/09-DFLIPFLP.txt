@@ -1,0 +1,25 @@
+title D latch and D flip-flop
+note en Both store D. The latch follows D as long as E is 1. The flip-flop looks at D only at the moment CLK rises. Set CLK to 1, then change D and compare.
+note ja どちらも D を記憶します。ラッチは E が 1 の間ずっと D に追従し、フリップフロップは CLK が立ち上がる瞬間だけ取り込みます。CLK を 1 にして D を変え、違いを見てください。
+note vi Cả hai đều nhớ D. Chốt đi theo D khi E là 1. Flip-flop chỉ lấy D đúng lúc CLK lên. Đặt CLK bằng 1 rồi đổi D để so sánh.
+switch d 2 3 label=D
+switch c 2 11 label=CLK
+dlatch l 16 3
+dff f 16 10
+led a 30 3 label=LATCH
+led b 30 10 label=FLIPFLOP
+net d.Q l.D f.D
+net c.Q l.E f.CLK
+net l.Q a
+net f.Q b
+probe d.Q c.Q l.Q f.Q
+run 100
+expect LATCH=0 FLIPFLOP=0
+set D=1
+run 50
+set CLK=1
+run 50
+expect LATCH=1 FLIPFLOP=1
+set D=0
+run 50
+expect LATCH=0 FLIPFLOP=1

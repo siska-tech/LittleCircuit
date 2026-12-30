@@ -1,0 +1,41 @@
+title NAND is universal
+note en NOT, AND, OR and XOR built only from NAND gates. Switch A and B and compare the four lamps with the names.
+note ja NAND だけで NOT・AND・OR・XOR を作ります。A と B を切り替えて、4 つのランプが名前どおりに動くことを確かめてください。
+note vi NOT, AND, OR và XOR chỉ ghép từ cổng NAND. Đổi A, B và so bốn đèn với tên của chúng.
+switch a 2 3 label=A
+switch b 2 9 label=B
+nand n1 14 2
+nand n2 14 7
+nand n3 24 7
+nand n4 14 13
+nand n5 14 18
+nand n6 24 15
+nand x1 14 24
+nand x2 24 22
+nand x3 24 27
+nand x4 34 24
+led l1 44 2 label=NOT_A
+led l2 44 7 label=AND
+led l3 44 15 label=OR
+led l4 44 24 label=XOR
+net a.Q n1.0 n1.1 n2.0 n4.0 n4.1 x1.0 x2.0
+net b.Q n2.1 n5.0 n5.1 x1.1 x3.1
+net n1.Y l1
+net n2.Y n3.0 n3.1
+net n3.Y l2
+net n4.Y n6.0
+net n5.Y n6.1
+net n6.Y l3
+net x1.Y x2.1 x3.0
+net x2.Y x4.0
+net x3.Y x4.1
+net x4.Y l4
+probe a.Q b.Q n1.Y n3.Y n6.Y x4.Y
+run 100
+expect NOT_A=1 AND=0 OR=0 XOR=0
+set A=1
+run 100
+expect NOT_A=0 AND=0 OR=1 XOR=1
+set B=1
+run 100
+expect NOT_A=0 AND=1 OR=1 XOR=0

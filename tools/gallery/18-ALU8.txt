@@ -1,0 +1,108 @@
+title 8-bit ALU, three levels
+note en Two 4-bit ALUs in a chain; each holds four one-bit slices. Go in twice with I: values belong to the block you entered. OP: 0 add, 1 AND, 2 OR, 3 XOR; SUB for A - B.
+note ja 4 bit ALU を 2 つつなぎ、その中に 1 bit 分の子回路が 4 つあります。I で 2 段入れます。表示は入ったブロックの値です。OP は 0 加算 1 AND 2 OR 3 XOR、SUB で A - B。
+note vi Hai ALU 4 bit nối tiếp, mỗi cái có bốn lát một bit. Nhấn I hai lần để vào sâu; giá trị là của khối đã vào. OP: 0 cộng, 1 AND, 2 OR, 3 XOR; SUB cho A - B.
+switch a 2 4 w=8 data=100 label=A
+switch b 2 12 w=8 data=55 label=B
+switch op 2 24 w=4 label=OP
+switch su 2 29 label=SUB
+split sa 12 4 w=8 n=2
+split sb 12 12 w=8 n=2
+sub lo 26 4 n=2
+sub hi 42 14 n=2
+join j 58 4 w=8 n=2
+bin d 66 4 w=8 flags= label=Y
+and z 58 20
+led lz 68 20 label=Z
+led lc 68 14 label=C
+net a.Q sa.bus
+net b.Q sb.bus
+net sa.0 lo.A
+net sa.1 hi.A
+net sb.0 lo.B
+net sb.1 hi.B
+net op.Q lo.OP hi.OP
+net su.Q lo.CI lo.SUB hi.SUB
+net lo.CO hi.CI
+net lo.Y j.0
+net hi.Y j.1
+net lo.Z z.0
+net hi.Z z.1
+net j.bus d
+net z.Y lz
+net hi.CO lc
+sheet 1 SLICE
+in ia 2 4 label=A
+in ib 2 9 label=B
+in ic 2 14 label=CI
+in is 2 19 label=SUB
+in ip 2 32 w=4 label=OP
+xor xb 14 14
+fa f 26 6
+and n1 26 14
+or o1 26 19
+xor x1 26 24
+mux m 40 12 n=2
+out oc 52 6 label=CO
+out oy 52 12 label=Y
+net ia f.A n1.0 o1.0 x1.0
+net ib xb.0 n1.1 o1.1 x1.1
+net is xb.1
+net xb.Y f.B
+net ic f.CI
+net f.S m.0
+net f.CO oc
+net n1.Y m.1
+net o1.Y m.2
+net x1.Y m.3
+net ip m.S
+net m.Y oy
+sheet 2 ALU4
+in pa 2 6 w=4 label=A
+in pb 2 22 w=4 label=B
+in pc 2 34 label=CI
+in ps 2 38 label=SUB
+in po 2 42 w=4 label=OP
+split ta 10 6 w=4 n=4
+split tb 10 22 w=4 n=4
+sub s0 26 4 n=1
+sub s1 38 13 n=1
+sub s2 50 22 n=1
+sub s3 62 31 n=1
+join k 76 6 w=4 n=4
+nor zz 78 16 n=4
+out qy 88 6 w=4 label=Y
+out qz 88 16 label=Z
+out qc 88 32 label=CO
+net pa ta.bus
+net pb tb.bus
+net ta.0 s0.A
+net ta.1 s1.A
+net ta.2 s2.A
+net ta.3 s3.A
+net tb.0 s0.B
+net tb.1 s1.B
+net tb.2 s2.B
+net tb.3 s3.B
+net po s0.OP s1.OP s2.OP s3.OP
+net ps s0.SUB s1.SUB s2.SUB s3.SUB
+net pc s0.CI
+net s0.CO s1.CI
+net s1.CO s2.CI
+net s2.CO s3.CI
+net s0.Y k.0 zz.0
+net s1.Y k.1 zz.1
+net s2.Y k.2 zz.2
+net s3.Y k.3 zz.3
+net k.bus qy
+net zz.Y qz
+net s3.CO qc
+probe a.Q b.Q op.Q su.Q j.bus lo.CO hi.CO z.Y
+run 500
+expect Y=9B Z=0 C=0
+set SUB=1
+run 500
+expect Y=2D C=1
+set A=37
+run 500
+expect Y=00 Z=1 C=1

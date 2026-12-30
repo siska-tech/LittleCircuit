@@ -1,0 +1,29 @@
+title Program counter
+note en Counts up through the instructions. With JUMP on, the next clock loads TARGET instead; with RUN off it waits. The ROM shows the instruction at that address.
+note ja 命令の番地を 1 つずつ進めます。JUMP が 1 なら次のクロックで TARGET へ飛び、RUN が 0 なら待ちます。ROM にはその番地の命令が出ます。
+note vi Đếm lần lượt qua các lệnh. Khi JUMP là 1, xung kế nạp TARGET; khi RUN là 0 thì chờ. ROM cho lệnh tại địa chỉ đó.
+switch t 2 3 w=4 data=12 label=TARGET
+switch j 2 8 label=JUMP
+clock ck 2 13 data=500 label=CLK
+switch r 2 18 data=1 label=RUN
+pc p 16 3
+hex a 30 9 label=ADDRESS
+rom m 30 3 n=4 w=8 label=PROGRAM : 25 41 20 40 30 81 40 50 31 11 41 74 6C 00 00 00
+bin i 44 3 w=8 flags= label=INSTR
+net t.Q p.D
+net j.Q p.LD
+net ck p.CLK
+net r.Q p.EN
+net p.Q a m.A
+net m.D i
+probe ck j.Q r.Q p.Q m.D
+run 100
+expect ADDRESS=0 INSTR=25
+run 3000
+expect ADDRESS=3 INSTR=40
+set JUMP=1
+run 1000
+expect ADDRESS=C INSTR=6C
+set JUMP=0 RUN=0
+run 2000
+expect ADDRESS=C

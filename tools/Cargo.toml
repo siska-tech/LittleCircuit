@@ -1,0 +1,17 @@
+[package]
+name = "littlecircuit-tools"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "Host simulator, gallery compiler, screenshots and demo of LittleCircuit"
+
+[[bin]]
+name = "lctool"
+path = "src/main.rs"
+
+[dependencies]
+littlecircuit-engine = { path = "../engine" }
+littlecircuit-studio = { path = "../studio" }
+littledors-gui = { git = "https://github.com/siska-tech/LittleDOrS.git", tag = "v0.1.0", features = ["ldf1"] }
+littledors-sdk = { git = "https://github.com/siska-tech/LittleDOrS.git", tag = "v0.1.0" }
